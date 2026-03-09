@@ -1,0 +1,13 @@
+<h1>Pipeline Sessions</h1>
+
+<%= link_to "New Session", new_pipeline_session_path, class: "btn" %>
+
+<div id="sessions">
+  <% @sessions.each do |session| %>
+    <%= render "session", session: session %>
+  <% end %>
+
+  <% if @sessions.empty? %>
+    <p>No pipeline sessions yet. <%= link_to "Start your first one", new_pipeline_session_path %>.</p>
+  <% end %>
+</div>

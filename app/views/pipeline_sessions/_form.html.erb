@@ -1,0 +1,31 @@
+<%= form_with model: session do |f| %>
+  <% if session.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(session.errors.count, "error") %> prevented this session from being saved:</h2>
+      <ul>
+        <% session.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :feature_request, "Feature Request" %>
+    <%= f.text_area :feature_request, rows: 5, placeholder: "Describe the Rails feature you want to build..." %>
+  </div>
+
+  <div>
+    <%= f.label :target_repo_path, "Target Repo Path" %>
+    <%= f.text_field :target_repo_path, placeholder: "/absolute/path/to/rails/app" %>
+  </div>
+
+  <div>
+    <%= f.label :github_repo, "GitHub Repo (optional, for PR creation)" %>
+    <%= f.text_field :github_repo, placeholder: "owner/repo" %>
+  </div>
+
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

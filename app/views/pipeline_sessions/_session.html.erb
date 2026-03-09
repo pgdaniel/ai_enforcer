@@ -1,0 +1,53 @@
+<div id="<%= dom_id(session) %>" class="pipeline-session">
+  <div class="session-header">
+    <h2><%= session.feature_request.truncate(80) %></h2>
+
+    <div class="session-meta">
+      <span class="status status-<%= session.status %>"><%= session.status.humanize %></span>
+      <% if session.branch_name.present? %>
+        <span>Branch: <code><%= session.branch_name %></code></span>
+      <% end %>
+      <% if session.github_pr_url.present? %>
+        <span><%= link_to "PR ##{session.github_pr_number}", session.github_pr_url, target: "_blank" %></span>
+      <% end %>
+      <span>Attempts: <%= session.total_attempts %></span>
+      <span>Cost: $<%= "%.4f" % session.cost_dollars %></span>
+    </div>
+  </div>
+
+  <% unless session.started_at %>
+    <%= button_to "▶ Start Pipeline", start_pipeline_session_path(session), method: :post %>
+  <% end %>
+
+  <% if session.pipeline_steps.any? %>
+    <div class="pipeline-steps">
+      <h3>Pipeline Steps</h3>
+      <% session.pipeline_steps.order(:created_at).each do |step| %>
+        <div class="pipeline-step step-<%= step.status %>">
+          <div class="step-header">
+            <strong>
+              <%= step.role.humanize %>
+              <% if step.coder_instance.present? %>
+                (<%= step.coder_instance %>)
+              <% end %>
+            </strong>
+            <span class="step-attempt">attempt <%= step.attempt_number %></span>
+            <span class="status status-<%= step.status %>"><%= step.status.humanize %></span>
+            <% if step.duration_seconds.present? %>
+              <span class="step-duration"><%= step.duration_seconds %>s</span>
+            <% end %>
+            <% if step.cost_cents > 0 %>
+              <span class="step-cost">$<%= "%.4f" % step.cost_dollars %></span>
+            <% end %>
+          </div>
+          <% if step.notes.present? %>
+            <p class="step-notes"><%= step.notes %></p>
+          <% end %>
+          <% if step.commit_sha.present? %>
+            <p class="step-commit"><code><%= step.commit_sha.first(8) %></code></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
